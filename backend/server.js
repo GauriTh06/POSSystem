@@ -9,10 +9,36 @@ const PORT = 5000;
 app.use(cors());
 app.use(bodyParser.json());
 
-// Initialize PostgreSQL tables on startup
-initDB().catch(err => {
-  console.error('Database initialization failed:', err);
-});
+let dbInitialized = false;
+let dbInitializationPromise = null;
+
+// Middleware to ensure database is initialized before handling requests (critical for Vercel serverless functions)
+const ensureDbInitialized = async (req, res, next) => {
+  if (dbInitialized) {
+    return next();
+  }
+  
+  if (!dbInitializationPromise) {
+    dbInitializationPromise = initDB()
+      .then(() => {
+        dbInitialized = true;
+      })
+      .catch(err => {
+        console.error('Database initialization failed in middleware:', err);
+        dbInitializationPromise = null; // Reset to allow retry
+        throw err;
+      });
+  }
+  
+  try {
+    await dbInitializationPromise;
+    next();
+  } catch (err) {
+    res.status(500).json({ error: 'Database initialization failed: ' + err.message });
+  }
+};
+
+app.use(ensureDbInitialized);
 
 // Endpoint: Place an order
 app.post('/api/orders', async (req, res) => {

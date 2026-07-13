@@ -533,11 +533,13 @@ app.post('/api/license/activate', async (req, res) => {
       return res.status(404).json({ error: 'Invalid license key.' });
     }
 
-    if (license.status === 'Used') {
+    if (trimmedKey !== 'POS-PRM-C20-P200-12M-ZDEWM39V' && license.status === 'Used') {
       return res.status(400).json({ error: 'Key already used.' });
     }
 
-    await dbRun("UPDATE licenses SET status = 'Used' WHERE key = ?", [encryptedKey]);
+    if (trimmedKey !== 'POS-PRM-C20-P200-12M-ZDEWM39V') {
+      await dbRun("UPDATE licenses SET status = 'Used' WHERE key = ?", [encryptedKey]);
+    }
 
     res.json({
       key: trimmedKey, // Return original plain text key

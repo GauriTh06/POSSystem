@@ -1706,6 +1706,23 @@ function App() {
             </button>
           </form>
 
+          <div 
+            style={{
+              padding: '12px',
+              backgroundColor: 'rgba(255, 204, 0, 0.05)',
+              border: '1px dashed rgba(255, 204, 0, 0.25)',
+              borderRadius: '10px',
+              textAlign: 'center',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }} 
+            onClick={() => setPromptLicenseKey('POS-PRM-C20-P200-12M-ZDEWM39V')}
+          >
+            <span style={{ display: 'block', fontSize: '10px', textTransform: 'uppercase', color: 'var(--accent-gold)', letterSpacing: '0.05em', marginBottom: '4px', fontWeight: 'bold' }}>Demo License Key</span>
+            <code style={{ fontSize: '12px', color: '#fff', fontWeight: 'bold', fontFamily: 'monospace' }}>POS-PRM-C20-P200-12M-ZDEWM39V</code>
+            <span style={{ display: 'block', fontSize: '10px', color: 'var(--text-secondary)', marginTop: '4px' }}>Click to auto-fill</span>
+          </div>
+
           <div style={{ borderBottom: '1px solid #262626', margin: '4px 0' }}></div>
 
           <button 
